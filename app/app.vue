@@ -11,6 +11,7 @@
 <script setup>
 import { useStore } from "@/stores/index.js";
 import PageFooter from "./components/pages/PageFooter.vue";
+
 import PageHeader from "./components/pages/PageHeader.vue";
 
 const store = useStore();
@@ -26,6 +27,10 @@ useHead({
   },
   title: "Lenni Art",
   meta: [
+    { 
+      name: "viewport", 
+      content: "width=device-width, initial-scale=1" 
+    },
     {
       name: "og:title",
       property: "og:title",

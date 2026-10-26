@@ -1,0 +1,35 @@
+[
+  {
+    "img": "/images/blog-listing/theatre.png",
+    "imgWebp": "/images/blog-listing/theatre.webp",
+    "imgTablet": "/images/blog-listing/theatre_tablet.jpg",
+    "imgTabletWebp": "/images/blog-listing/theatre_tablet.webp",
+    "alt": "Theatre",
+    "title": "Фотосессия в стенах Театра драмы",
+    "descr": "Организовывая фотосессию для локального бренда одежды мы смогли воплотить все пожелания заказчика и у нас получилась отличная работа. Смотрите как это было ",
+    "time": "26.11.2024",
+    "datetime": "2024-11-26T00:00"
+  },
+  {
+    "img": "/images/blog-listing/vr.png",
+    "imgWebp": "/images/blog-listing/vr.webp",
+    "imgTablet": "/images/blog-listing/vr_tablet.jpg",
+    "imgTabletWebp": "/images/blog-listing/vr_tablet.webp",
+    "alt": "VR",
+    "title": "Выставка VR в Томске",
+    "descr": "Клуб виртуальной реальности - это другие миры. яркие эмоции. новый опыт. ... Мы предоставляем нашим клиентам лучший игровой VR-опыт в Томске.",
+    "time": "05.11.2024",
+    "datetime": "2024-11-05T00:00"
+  },
+  {
+    "img": "/images/blog-listing/rockingradio.png",
+    "imgWebp": "/images/blog-listing/rockingradio.webp",
+    "imgTablet": "/images/blog-listing/rockingradio_tablet.jpg",
+    "imgTabletWebp": "/images/blog-listing/rockingradio_tablet.webp",
+    "alt": "Rocking Radio",
+    "title": "Rocking radio в заброшенном ангаре",
+    "descr": "15 электрогенераторов, километры проводов и пару тонн света. Все это для того, чтобы организовать лучшую вечеринку года для ребят из Новосибирска.",
+    "time": "01.11.2024",
+    "datetime": "2024-11-02T00:00"
+  }
+]
