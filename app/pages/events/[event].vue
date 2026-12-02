@@ -30,6 +30,8 @@
       <div class="content event__content" v-html="data.content"></div>
     </div>
   </article>
+  
+  <OffersSection />
 </template>
 
 <script setup>

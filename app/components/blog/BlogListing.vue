@@ -8,10 +8,11 @@
 
     <a href="#" class="listing__link link"> Смотреть все </a>
   </section>
+  
 </template>
 
 <script setup>
-import posts from "~/data/posts.json";
+import posts from "~/data/blog-listing.json";
 </script>
 
 <style lang="less">
@@ -35,7 +36,7 @@ import posts from "~/data/posts.json";
     margin-bottom: 60px;
   }
 
-  &__events-list {
+  &__article-list {
     display: flex;
     flex-wrap: wrap;
     gap: 115px 58px;

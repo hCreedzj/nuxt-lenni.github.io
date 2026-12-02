@@ -6,11 +6,7 @@
       <div class="contacts__info">
         <article class="contacts__info-item">
           <div class="contacts__icon">
-            <img
-              :src="locIcon"
-              alt="location icon"
-              class="contacts__icon-logo"
-            />
+            <img :src="locIcon" alt="location icon" class="contacts__icon-logo" />
           </div>
           <div class="contacts__content">
             <p class="contacts__content-title">г. Томск</p>
@@ -22,11 +18,7 @@
 
         <article class="contacts__info-item">
           <div class="contacts__icon">
-            <img
-              :src="homeIcon"
-              alt="location icon"
-              class="contacts__icon-logo"
-            />
+            <img :src="homeIcon" alt="location icon" class="contacts__icon-logo" />
           </div>
           <div class="contacts__content">
             <p class="contacts__content-title">Отдел аренды</p>
@@ -38,11 +30,7 @@
 
         <article class="contacts__info-item">
           <div class="contacts__icon">
-            <img
-              :src="starIcon"
-              alt="location icon"
-              class="contacts__icon-logo"
-            />
+            <img :src="starIcon" alt="location icon" class="contacts__icon-logo" />
           </div>
           <div class="contacts__content">
             <p class="contacts__content-title">Отдел мероприятий</p>
@@ -53,7 +41,9 @@
         </article>
       </div>
 
-      <div class="contacts__map" ref="mapContainer"></div>
+      <div class="contacts__map">
+        <TheMap />
+      </div>
     </div>
   </section>
 </template>
@@ -63,76 +53,15 @@ import locIcon from "~/assets/images/contacts/loc.svg?url";
 import homeIcon from "~/assets/images/contacts/home.svg?url";
 import starIcon from "~/assets/images/contacts/star.svg?url";
 
-import { onMounted, ref } from "vue";
-
-import "ol/ol.css";
-import Map from "ol/Map";
-import View from "ol/View";
-import TileLayer from "ol/layer/Tile";
-import OSM from "ol/source/OSM";
-import { fromLonLat } from "ol/proj";
-import VectorLayer from "ol/layer/Vector";
-import VectorSource from "ol/source/Vector";
-import Feature from "ol/Feature";
-import Point from "ol/geom/Point";
-import Style from "ol/style/Style";
-import Icon from "ol/style/Icon";
-
-const mapContainer = ref(null);
-
-onMounted(() => {
-  if (mapContainer.value) {
-    const centerCoordinates = fromLonLat([84.972386, 56.459641]);
-
-    const vectorSource = new VectorSource({
-      features: [
-        new Feature({
-          geometry: new Point(centerCoordinates),
-        }),
-      ],
-    });
-
-    const iconStyle = new Style({
-      image: new Icon({
-        src: "/icons/logo.svg",
-        anchor: [0.5, 0.5],
-        width: 80,
-        height: 58,
-      }),
-    });
-
-    const vectorLayer = new VectorLayer({
-      source: vectorSource,
-      style: iconStyle,
-    });
-
-    new Map({
-      target: mapContainer.value,
-      layers: [
-        new TileLayer({
-          source: new OSM(),
-          className: "grayscale-layer",
-        }),
-        vectorLayer,
-      ],
-      view: new View({
-        center: centerCoordinates,
-        zoom: 15,
-        projection: "EPSG:3857",
-        enableRotation: false,
-      }),
-    });
-  }
-});
+// <TheMap /> авто-импортируется Nuxt'ом из components/TheMap.client.vue.
+// Явный import не нужен.
 </script>
 
 <style lang="less" scoped>
-@import "~/styles/variables.less";
-@import "~/styles/mixins.less";
+
 
 .contacts {
   scroll-margin-top: 150px;
-
   .container();
 
   &__container {
@@ -264,10 +193,6 @@ onMounted(() => {
     height: 500px;
     margin-left: auto;
     background-color: #eee;
-
-    :deep(.grayscale-layer) {
-      filter: grayscale(100%);
-    }
 
     @media @bw1340 {
       margin: 0 auto 0;
