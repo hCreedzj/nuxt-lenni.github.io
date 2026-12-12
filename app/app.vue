@@ -23,13 +23,14 @@ useHead({
   bodyAttrs: {
     class: {
       "overflow-nav": () => store.navActive,
+      overflow: () => store.getModal,
     },
   },
   title: "Lenni Art",
   meta: [
-    { 
-      name: "viewport", 
-      content: "width=device-width, initial-scale=1" 
+    {
+      name: "viewport",
+      content: "width=device-width, initial-scale=1",
     },
     {
       name: "og:title",

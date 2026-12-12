@@ -3,8 +3,10 @@
     <HeroSection />
     <OffersSection />
     <AboutSection />
+    <EventsUpcoming />
     <BlogListing />
     <Contacts />
+    
   </div>
 </template>
 
