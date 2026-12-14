@@ -34,7 +34,73 @@
           placeholder="Выберите количество"
           class="events-form__field"
         />
+        <FieldDate
+          name="date"
+          label="Дата проведения:"
+          :rules="{ required: true }"
+          :submitCount="submitCount"
+        />
       </div>
+      <div class="events-form__section">
+        <h3 class="events-form__section-title field-title">
+          Контакные данные:
+        </h3>
+
+        <div class="events-form__list">
+          <FieldInput
+            name="first_name"
+            label="Имя"
+            placeholder="Имя"
+            :rules="{ required: true }"
+            :submitCount="submitCount"
+            class="events-form__field events-form__field--w50"
+          />
+
+          <FieldInput
+            name="last_name"
+            label="Фамилия"
+            placeholder="Фамилия"
+            :rules="{ required: true }"
+            :submitCount="submitCount"
+            class="events-form__field events-form__field--w50"
+          />
+
+          <FieldInput
+            name="phone"
+            label="Телефон"
+            placeholder="+7 (###) ###-##-##"
+            :rules="{ required: true, phone: true }"
+            mask="+7 (###) ###-##-##"
+            :submitCount="submitCount"
+            class="events-form__field events-form__field--w50"
+          />
+
+          <FieldInput
+            name="email"
+            label="Email"
+            type="email"
+            placeholder="Email"
+            :rules="{ required: true, email: true }"
+            :submitCount="submitCount"
+            class="events-form__field events-form__field--w50"
+          />
+        </div>
+      </div>
+      <FieldText
+        name="wishes"
+        label="Есть пожелания? Напишите нам:"
+        placeholder=""
+        :submitCount="submitCount"
+        class="events-form__field"
+      />
+      <FieldCheck
+        name="agreement"
+        :rules="{ required: true }"
+        :submitCount="submitCount"
+        :label="`Я соглашаюсь с <a href='#' target='_blank'>пользовательским соглашением</a> и с <a href='#' target='_blank'>политикой</a> использования персональных данных`"
+        smallLabel
+        class="events-form__field"
+      />
     </div>
 
     <div class="events-form__btns">
