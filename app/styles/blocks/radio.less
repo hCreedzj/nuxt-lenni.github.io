@@ -1,27 +1,21 @@
 .radio {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
-  gap: 15px;
+  min-height: 23px;
+  padding-left: 45px;
+  color: @black;
+  cursor: pointer;
 
-  &__item {
-    box-sizing: border-box;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 23px;
-    padding-left: 45px;
-    color: @black;
-    cursor: pointer;
+  & + & {
+    margin-top: 15px;
   }
 
   &__input {
     .is-hidden();
 
-    &:checked {
-      & ~ .radio__mark {
-        background-color: @black;
-      }
+    &:checked ~ .radio__mark {
+      background-color: @black;
     }
   }
 
@@ -41,7 +35,7 @@
     transition: background-color 0.2s;
   }
 
-  &__label {
+  &__caption {
     font-weight: 400;
     font-size: 16px;
     line-height: 1.375;
