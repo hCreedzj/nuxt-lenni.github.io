@@ -1,5 +1,4 @@
 <template>
-  <!-- /app/components/page/PageHeader.vue -->
   <header class="page-header">
     <div class="page-header__container">
       <NuxtLink to="/" class="page-header__logo">

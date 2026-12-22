@@ -1,4 +1,7 @@
 .modal-window {
+  --modal-x-size: 60px;
+  --modal-x-half: 0px;
+
   box-sizing: border-box;
   position: fixed;
   top: 0;
@@ -33,16 +36,22 @@
 
   &__sticky-close {
     position: sticky;
-    top: 0;
+    top: var(--modal-x-half);
+    z-index: 10;
     align-self: flex-end;
     width: 0;
     height: 0;
+    pointer-events: none;
   }
 
-  &__x-btn {
+  &__x-btn.x-btn {
     position: absolute;
-    top: -30px;
-    right: -30px;
+    top: 0;
+    right: 0;
+    width: var(--modal-x-size);
+    height: var(--modal-x-size);
+    transform: translate(50%, -50%);
+    pointer-events: auto;
   }
 
   &__container {
@@ -68,5 +77,83 @@
     color: @white;
     letter-spacing: 0.02em;
     z-index: 1;
+  }
+
+  @media @bw1340 {
+    padding: 70px 40px 40px;
+
+    &__container {
+      padding: 0 32px 32px;
+    }
+
+    &__title {
+      margin: -32px 0 70px;
+      padding: 10px 60px;
+      max-width: 380px;
+      font-size: 22px;
+    }
+  }
+
+  @media @bw768 {
+    &__wrapper {
+      max-width: 100%;
+    }
+
+    &__container {
+      padding: 0 32px 60px;
+    }
+
+    &__title {
+      margin: -24px 0 70px;
+      padding: 10px 24px;
+
+      font-size: 22px;
+      line-height: 1.3;
+    }
+  }
+
+  @media @bw650 {
+    --modal-x-size: 36px; // было 60px
+    --modal-x-half: 18px;
+    &__x-btn.x-btn {
+      transform: translate(50%, calc(-50% - 12px)); 
+    }
+    padding: 80px 40px 40px;
+
+    &__wrapper {
+      max-width: 100%;
+    }
+
+    &__container {
+      padding: 0 20px 16px;
+    }
+
+    &__title {
+      margin: -16px 0 50px;
+      padding: 8px 12px;
+      max-width: 250px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+  }
+
+  @media @bw450 {
+    padding: 80px 20px 20px;
+
+    &__wrapper {
+      max-width: 100%;
+    }
+
+    &__container {
+      padding: 0 20px 16px;
+    }
+
+    &__title {
+      margin: -16px 0 40px;
+      padding: 8px 12px;
+      max-width: 180px;
+      font-size: 14px;
+      line-height: 1.25;
+    }
   }
 }

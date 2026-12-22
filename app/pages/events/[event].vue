@@ -30,8 +30,8 @@
       <div class="content event__content" v-html="data.content"></div>
     </div>
   </article>
-  
-  <OffersSection />
+
+  <AppOffers />
 </template>
 
 <script setup>
@@ -97,7 +97,6 @@ const datetime = computed(() => {
     }
   }
 
-  
   &__about {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -117,7 +116,6 @@ const datetime = computed(() => {
     }
   }
 
-  
   &__info {
     display: flex;
     flex-direction: column;
@@ -166,7 +164,6 @@ const datetime = computed(() => {
     object-fit: cover;
   }
 
-  
   &__time {
     font-family: @font3;
     font-size: 30px;
@@ -175,7 +172,6 @@ const datetime = computed(() => {
       font-size: 18px;
     }
 
-    
     &[data-caption]::after {
       content: attr(data-caption);
       display: inline-block;
@@ -191,7 +187,6 @@ const datetime = computed(() => {
     }
   }
 
-  
   &__info-text {
     font-family: @font3;
     font-weight: 700;

@@ -97,7 +97,7 @@
         name="agreement"
         :rules="{ required: true }"
         :submitCount="submitCount"
-        :label="`Я соглашаюсь с <a href='#' target='_blank'>пользовательским соглашением</a> и с <a href='#' target='_blank'>политикой</a> использования персональных данных`"
+        :label="`Я соглашаюсь с пользовательским соглашением и с политикой использования персональных данных`"
         smallLabel
         class="events-form__field"
       />

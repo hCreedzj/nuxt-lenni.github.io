@@ -1,4 +1,4 @@
-<!-- app/components/blog/ArticleCard.vue -->
+
 <template>
   <article class="article-card">
     <a href="#" class="article-card__link">
@@ -69,7 +69,7 @@ defineProps({
     }
   }
   & + .article-card {
-    margin-top: 120px;
+    margin-top: 60px;
     &::before {
       content: "";
       display: block;

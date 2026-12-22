@@ -33,6 +33,30 @@ if (data?.value) list.value = data.value;
   padding: 35px 0;
   overflow: hidden;
   margin-bottom: 55px;
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 15px;
+    line-height: 1.375;
+    color: @black;
+    text-decoration: none;
+    @media @bw1340 {
+      margin-top: 15px;
+    }
+    @media @bw1170 {
+      max-width: 708px;
+      width: 100%;
+      margin-left: auto;
+      
+      margin-top: 15px;
+    }
+    @media @bw768 {
+      margin-top: 15px;
+    }
+  }
 
   &::before,
   &::after {

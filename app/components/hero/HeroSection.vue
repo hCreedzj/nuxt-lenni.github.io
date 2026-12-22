@@ -1,10 +1,9 @@
 <template>
-  <!-- Обратите внимание: мы оставили класс home__main-header, 
-       чтобы ваши старые стили из Gulp-проекта продолжили работать -->
+
   <header class="main-header home__main-header">
     <h1 class="main-header__title">АРТ - ПРОСТРАНСТВО</h1>
 
-    <!-- Меняем путь к картинке с абсолютного на алиас ~ (Vite ее подхватит) -->
+
     <img class="main-header__img" src="~/assets/images/hero/LENNI.png" alt="LENNI" />
 
     <p class="main-header__text">
@@ -15,7 +14,7 @@
 </template>
 
 <script setup>
-// Здесь пока нет логики
+
 </script>
 
 <style lang="less" scoped>

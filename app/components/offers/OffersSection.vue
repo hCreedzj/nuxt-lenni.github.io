@@ -11,9 +11,7 @@
         Провести мероприятие
       </button>
 
-      <button class="offers__btn btn" type="button">
-        Стать арендатором
-      </button>
+      <button class="offers__btn btn" type="button">Стать арендатором</button>
     </div>
   </section>
 </template>
@@ -51,13 +49,18 @@ const emits = defineEmits(["open-offer"]);
   }
 
   &__btns {
-    display: flex;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
     gap: 106px;
+
     @media @bw1340 {
       gap: 60px;
     }
     @media @bw600 {
-      flex-direction: column;
+      display: grid;
+      grid-auto-flow: row;
+      grid-template-columns: 1fr;
       gap: 25px;
       width: 100%;
     }

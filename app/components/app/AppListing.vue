@@ -1,5 +1,4 @@
 <template>
-  <!-- ✅ один корневой узел — класс с родителя пробрасывается корректно -->
   <div class="app-listing-wrapper">
     <section class="app-listing">
       <h2 class="app-listing__title section-title">{{ title }}</h2>
@@ -19,7 +18,15 @@
         />
       </button>
     </section>
-    <TableSection />
+    <div class="app-listing__table">
+      <TableSection />
+    </div>
+    <div class="app-listing__offers">
+      <AppOffers />
+    </div>
+    <div class="app-listing__info">
+      <InfoCard />
+    </div>
   </div>
 </template>
 
@@ -100,6 +107,16 @@ const props = defineProps({
     @media @bw768 {
       margin-top: 40px;
     }
+  }
+}
+.app-listing__offers .offers {
+  margin-bottom: 100px;
+
+  @media @bw1020 {
+    margin-bottom: 100px;
+  }
+  @media @bw670 {
+    margin-bottom: 100px;
   }
 }
 </style>
