@@ -29,18 +29,50 @@
     <div class="event__container">
       <div class="content event__content" v-html="data.content"></div>
     </div>
-  </article>
 
-  <AppOffers />
+    <div class="event__scheme">
+      <ReserveForm :reserved-ids="reservedIds" @submit="handleReserve" />
+    </div>
+  </article>
 </template>
 
 <script setup>
 const slug = computed(() => useRoute().params.event);
+
 const URL = computed(
   () => `${useRequestURL().origin}/json/events/${slug.value}.json`,
 );
 
 const { data } = await useFetch(URL);
+
+// Забираем список уже забронированных столов с сервера (in-memory store)
+const { data: reservedData, refresh: refreshReserved } = await useFetch(
+  () => `/api/reserved/${slug.value}`,
+  { default: () => ({ tableIds: [] }) },
+);
+
+const reservedIds = computed(() => reservedData.value?.tableIds ?? []);
+
+// При переходе на другое мероприятие — подтягиваем его бронь
+watch(slug, () => refreshReserved());
+
+async function handleReserve(payload) {
+  // payload.tableIds — массив id выбранных столов
+  // payload.total / payload.groups — сумма и разбивка по ценам
+
+  await $fetch("/api/reserve", {
+    method: "POST",
+    body: {
+      slug: slug.value,
+      tableIds: payload.tableIds,
+    },
+  });
+
+  // Перезапрашиваем список → ReserveForm через watch обновит reserved/selected
+  await refreshReserved();
+
+  alert("Столы успешно зарезервированы!");
+}
 
 const datetime = computed(() => {
   try {
